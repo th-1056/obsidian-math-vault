@@ -19,7 +19,7 @@ python -X utf8 .build/sync.py [源知识库路径]
 
 ## 下一步
 
-- 已公开发布到 https://github.com/th-1056/obsidian-math-vault（2026-12-02）。之后每次同步后检查 `git diff`，提交并推送前仍要用户确认。
+- 已公开发布到 GitHub（2026-12-02），远程地址见 `git remote -v`。之后每次同步后检查 `git diff`，提交并推送前仍要用户确认。
 
 ## 约束与坑
 
