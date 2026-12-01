@@ -19,9 +19,11 @@ python -X utf8 .build/sync.py [源知识库路径]
 
 ## 下一步
 
-- 推送到 GitHub 公开仓库前，由用户确认。
+- 已公开发布到 https://github.com/th-1056/obsidian-math-vault（2026-12-02）。之后每次同步后检查 `git diff`，提交并推送前仍要用户确认。
 
 ## 约束与坑
+
+- 在 Obsidian 里打开本库会去掉插件 `data.json` 末尾的换行，这类改动用 `git restore` 丢弃即可。
 
 - 源库规范改动后，`.build/sync.py` 里的某条替换规则可能匹配不上，脚本会报错并指出是哪一条，按新文本更新规则。
 - 新增 Obsidian 插件时，要在 `.build/licenses/` 放它的许可证，并更新 `THIRD_PARTY_NOTICES.md`，否则同步脚本报错。
@@ -34,3 +36,4 @@ python -X utf8 .build/sync.py [源知识库路径]
 | 日期 | agent | 做了什么 |
 |---|---|---|
 | 2026-12-02 | claude | 创建项目；写同步脚本、示例小节、README、许可证和第三方声明 |
+| 2026-12-02 | claude | 用户在 Obsidian 里验收通过；建公开仓库并推送；LICENSE 改回标准 MIT 文本以便 GitHub 识别 |
