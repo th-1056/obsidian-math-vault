@@ -1,0 +1,9 @@
+{
+  "id": "mk-tools",
+  "name": "数学知识库助手",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "把知识库的常用操作做成按钮：考试、复习计划、查找、写作、批改、记录掌握度等。AI 类操作通过 Claudian 发送（仅电脑端）。",
+  "author": "MathDatabase",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,1 @@
+- Claudian 也可以接 Antigravity CLI（agy）：它读根目录的 `GEMINI.md`（agy 环境说明）和 `AGENTS.md`，skill 在 `.agent/skills/`，由 `python -X utf8 _工具/sync_agy_skills.py` 从 `.claude/skills/` 生成。**修改 `.claude/skills/` 后运行一次这个脚本**。数学提问提醒在 `.agent/hooks.json`（`.claude/hooks/claudian_math.py` 的 agy 版）。

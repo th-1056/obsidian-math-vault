@@ -1,0 +1,9 @@
+{
+  "theme": "system",
+  "cssTheme": "",
+  "baseFontSize": 16,
+  "enabledCssSnippets": [
+    "claude-theme"
+  ],
+  "showRibbon": true
+}

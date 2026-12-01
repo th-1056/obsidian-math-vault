@@ -1,0 +1,7 @@
+{
+  "claudian-math": {
+    "PreInvocation": [
+      { "type": "command", "command": "python -X utf8 .agent/hooks/claudian_math.py", "timeout": 10 }
+    ]
+  }
+}

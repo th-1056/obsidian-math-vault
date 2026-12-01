@@ -1,0 +1,342 @@
+/* ==========================================================
+   数学知识库主题 —— 仿 Claude 应用的暖色调
+   浅色：米白底 + 陶土橙强调；深色：暖炭灰底
+   ========================================================== */
+
+body {
+  --mk-serif: "Noto Serif SC", "Source Han Serif SC", Georgia, "STSong", serif;
+  --mk-sans: "Noto Sans SC", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --font-text-theme: var(--mk-serif);
+  --font-interface-theme: var(--mk-sans);
+  --font-monospace-theme: "Cascadia Code", Consolas, monospace;
+  --h1-font: var(--mk-serif);
+  --h2-font: var(--mk-serif);
+  --h3-font: var(--mk-serif);
+  --inline-title-font: var(--mk-serif);
+  --line-height-normal: 1.75;
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+}
+
+.theme-light {
+  --accent-h: 15; --accent-s: 56%; --accent-l: 52%;   /* #C96442 */
+  --background-primary: #FAF9F5;
+  --background-primary-alt: #F5F4EE;
+  --background-secondary: #F0EEE6;
+  --background-secondary-alt: #E8E6DC;
+  --background-modifier-border: #E3E0D4;
+  --background-modifier-hover: rgba(61, 57, 41, 0.06);
+  --text-normal: #1F1E1D;
+  --text-muted: #6B6A63;
+  --text-faint: #A3A199;
+  --text-accent: #C96442;
+  --mk-tint: 0.07;
+}
+
+.theme-dark {
+  --accent-h: 15; --accent-s: 63%; --accent-l: 60%;   /* #D97757 */
+  --background-primary: #262624;
+  --background-primary-alt: #2B2A27;
+  --background-secondary: #1F1E1D;
+  --background-secondary-alt: #30302E;
+  --background-modifier-border: #3A3934;
+  --background-modifier-hover: rgba(250, 249, 245, 0.06);
+  --text-normal: #F0EEE6;
+  --text-muted: #B4B2A7;
+  --text-faint: #7A786F;
+  --text-accent: #E08A6B;
+  --mk-tint: 0.12;
+}
+
+/* ---------- 标题与正文 ---------- */
+.inline-title { font-weight: 600; letter-spacing: 0.01em; }
+.markdown-rendered h1, .markdown-rendered h2, .HyperMD-header-1, .HyperMD-header-2 { font-weight: 600; }
+.markdown-rendered h2 { border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 0.2em; }
+.nav-file-title.is-active, .nav-folder-title.is-active { background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14); }
+mjx-container { font-size: 105% !important; }
+
+/* ---------- 数学条目提示框 ---------- */
+.callout[data-callout="definition"]  { --callout-color: 94, 122, 138;  --callout-icon: lucide-book-open; }
+.callout[data-callout="theorem"]     { --callout-color: 201, 100, 66;  --callout-icon: lucide-gem; }
+.callout[data-callout="proposition"] { --callout-color: 184, 138, 62;  --callout-icon: lucide-diamond; }
+.callout[data-callout="lemma"]       { --callout-color: 122, 139, 92;  --callout-icon: lucide-puzzle; }
+.callout[data-callout="corollary"]   { --callout-color: 160, 113, 90;  --callout-icon: lucide-git-branch; }
+.callout[data-callout="example"]     { --callout-color: 107, 143, 113; --callout-icon: lucide-flask-conical; }
+.callout[data-callout="exercise"]    { --callout-color: 138, 110, 158; --callout-icon: lucide-pencil; }
+.callout[data-callout="proof"]       { --callout-color: 120, 118, 110; --callout-icon: lucide-chevrons-right; }
+.callout[data-callout="solution"]    { --callout-color: 120, 118, 110; --callout-icon: lucide-check-circle; }
+.callout[data-callout="remark"]      { --callout-color: 150, 146, 135; --callout-icon: lucide-message-circle; }
+
+.callout:is([data-callout="definition"],[data-callout="theorem"],[data-callout="proposition"],
+            [data-callout="lemma"],[data-callout="corollary"],[data-callout="example"],[data-callout="exercise"]) {
+  background: rgba(var(--callout-color), var(--mk-tint));
+  border: none;
+  border-left: 3px solid rgb(var(--callout-color));
+  border-radius: 4px var(--radius-m) var(--radius-m) 4px;
+  padding: 0.9em 1.2em;
+}
+.callout .callout-title { font-family: var(--mk-serif); }
+.callout .callout-title-inner { font-weight: 700; }
+
+/* 证明、解答：无底色，虚线左边，结尾加 ∎ */
+.callout:is([data-callout="proof"],[data-callout="solution"]) {
+  background: transparent;
+  border: none;
+  border-left: 2px dashed rgba(var(--callout-color), 0.5);
+  border-radius: 0;
+  padding: 0.4em 1.2em;
+}
+.callout:is([data-callout="proof"],[data-callout="solution"]) .callout-title-inner { font-style: italic; font-weight: 600; }
+.callout:is([data-callout="proof"],[data-callout="solution"]) > .callout-content::after {
+  content: "∎"; display: block; text-align: right; color: var(--text-muted); margin-top: -0.6em;
+}
+.callout[data-callout="remark"] { background: var(--background-primary-alt); border: 1px solid var(--background-modifier-border); }
+
+/* ---------- 目录视图（_模板/脚本/目录/view.js） ---------- */
+.mk-dir { font-family: var(--mk-sans); }
+.mk-section-title {
+  font-family: var(--mk-serif); font-size: 1.05em; font-weight: 600; color: var(--text-muted);
+  margin: 1.4em 0 0.6em; display: flex; align-items: center; gap: 0.5em;
+}
+.mk-section-title .mk-count { font-family: var(--mk-sans); font-size: 0.8em; color: var(--text-faint); font-weight: 400; }
+.mk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.mk-card {
+  display: block; padding: 14px 16px; border-radius: var(--radius-l);
+  background: var(--background-primary-alt); border: 1px solid var(--background-modifier-border);
+  text-decoration: none !important; color: var(--text-normal) !important;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.mk-card:hover { border-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+.mk-card-name { font-family: var(--mk-serif); font-weight: 600; font-size: 1.05em; margin-bottom: 6px; }
+.mk-card-meta { font-size: 0.8em; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.mk-bar { height: 4px; border-radius: 2px; background: var(--background-modifier-border); margin-top: 10px; overflow: hidden; }
+.mk-bar > span { display: block; height: 100%; background: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); }
+
+.mk-list { border: 1px solid var(--background-modifier-border); border-radius: var(--radius-l); overflow: hidden; }
+.mk-row {
+  display: grid; grid-template-columns: 5.8em minmax(8em, 15em) 1fr auto; gap: 12px; align-items: center;
+  padding: 9px 14px; border-top: 1px solid var(--background-modifier-border);
+}
+.mk-row:first-child { border-top: none; }
+.mk-row:hover { background: var(--background-modifier-hover); }
+.mk-row .internal-link { font-family: var(--mk-serif); font-weight: 600; text-decoration: none; }
+.mk-sum { color: var(--text-muted); font-size: 0.9em; }
+.mk-chip {
+  font-size: 0.75em; padding: 2px 8px; border-radius: 999px; text-align: center; white-space: nowrap;
+  background: rgba(var(--chip), 0.14); color: rgb(var(--chip));
+}
+.mk-chip[data-t="定义"] { --chip: 94, 122, 138; }   .mk-chip[data-t="定理"] { --chip: 201, 100, 66; }
+.mk-chip[data-t="命题"] { --chip: 184, 138, 62; }   .mk-chip[data-t="引理"] { --chip: 122, 139, 92; }
+.mk-chip[data-t="推论"] { --chip: 160, 113, 90; }   .mk-chip[data-t="例题"] { --chip: 107, 143, 113; }
+.mk-chip[data-t="作业"] { --chip: 138, 110, 158; }  .mk-chip[data-t="笔记"] { --chip: 150, 146, 135; }
+.mk-dots { letter-spacing: 2px; color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); font-size: 0.8em; white-space: nowrap; }
+.mk-dots .off { color: var(--text-faint); }
+.mk-flag { font-size: 0.72em; color: var(--text-faint); border: 1px dashed var(--text-faint); border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+.mk-empty { color: var(--text-faint); font-style: italic; padding: 8px 0; }
+@media (max-width: 640px) { .mk-row { grid-template-columns: 4em 1fr; } .mk-sum, .mk-dots { grid-column: 2; } }
+
+/* ---------- 属性区 ----------
+   默认收起由 mk-tools 插件在打开笔记时完成（点一次原生的折叠标题），这里只让折叠箭头始终可见、提示可点击。 */
+.metadata-properties-heading { cursor: pointer; font-size: 0.85em; }
+.metadata-properties-heading .collapse-indicator { opacity: 1 !important; color: var(--text-faint); }
+.metadata-container.is-collapsed .metadata-properties-heading .metadata-properties-title::after {
+  content: "（点击展开）"; color: var(--text-faint); font-weight: 400; margin-left: 4px;
+}
+.metadata-container { margin-bottom: 0.6em; }
+
+/* 文件夹首页和主页不显示属性区；目录视图去掉代码块边框 */
+.mk-dir-note .metadata-container, .mk-home .metadata-container { display: none !important; }
+:is(.mk-dir-note, .mk-home) .cm-preview-code-block.cm-lang-dataviewjs { border: none !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; }
+:is(.mk-dir-note, .mk-home) .cm-preview-code-block.cm-lang-dataviewjs .edit-block-button { opacity: 0; }
+:is(.mk-dir-note, .mk-home) .cm-preview-code-block.cm-lang-dataviewjs:hover .edit-block-button { opacity: 0.6; }
+
+/* 提示框里的独立公式留白收紧 */
+.callout mjx-container[display="true"] { margin: 0.3em 0 !important; padding: 0.15em 0 !important; }
+.mk-sum p { margin: 0; }
+
+/* ---------- 文件浏览器：用字号和粗细体现层级 ----------
+   领域 > 课程 > [部分] > 章节 > 小节 > 条目，逐级变小变细；系统文件夹（_开头）淡化。
+   “部分”层可有可无，嵌套深度不再对应层级，所以由 mk-tools 插件按文件夹名写入 data-mk-level，下面按它设样式。
+   插件没加载时，退回按嵌套深度区分（只作用于没有 data-mk-level 的文件夹）。 */
+.nav-files-container .nav-folder:not(.mod-root) > .nav-folder-title:not([data-mk-level]) {
+  font-family: var(--mk-serif); font-size: 1.08em; font-weight: 700; color: var(--text-normal);
+  padding-top: 5px; padding-bottom: 5px;
+}
+.nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) > .nav-folder-title:not([data-mk-level]) {
+  font-size: 1em; font-weight: 600; padding-top: 3px; padding-bottom: 3px;
+}
+.nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) > .nav-folder-title:not([data-mk-level]) {
+  font-family: var(--mk-sans); font-size: 0.94em; font-weight: 500; color: var(--text-normal);
+}
+.nav-files-container .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) .nav-folder:not(.mod-root) > .nav-folder-title:not([data-mk-level]) {
+  font-size: 0.9em; font-weight: 400; color: var(--text-muted);
+}
+.nav-files-container .nav-folder-title[data-mk-level="领域"] {
+  font-family: var(--mk-serif); font-size: 1.08em; font-weight: 700; color: var(--text-normal); padding-top: 5px; padding-bottom: 5px;
+}
+.nav-files-container .nav-folder-title[data-mk-level="课程"] {
+  font-family: var(--mk-serif); font-size: 1em; font-weight: 600; color: var(--text-normal); padding-top: 3px; padding-bottom: 3px;
+}
+.nav-files-container .nav-folder-title[data-mk-level="章节"] {
+  font-family: var(--mk-sans); font-size: 0.94em; font-weight: 500; color: var(--text-normal); padding-top: 3px; padding-bottom: 3px;
+}
+.nav-files-container .nav-folder-title:is([data-mk-level="小节"], [data-mk-level="更深"]) {
+  font-family: var(--mk-sans); font-size: 0.9em; font-weight: 400; color: var(--text-muted); padding-top: 3px; padding-bottom: 3px;
+}
+/* “部分”：分组标签，用小字号、加字距区分，不和课程、章节比字号；显示为“第一部分 极限理论”（隐藏编号） */
+.nav-files-container .nav-folder-title[data-mk-level="部分"] {
+  font-family: var(--mk-sans); font-size: 0.78em; font-weight: 600; letter-spacing: 0.12em;
+  color: var(--text-normal);
+  margin-top: 6px; padding-top: 4px; padding-bottom: 4px;
+}
+.nav-files-container .mk-part-num { display: none; }
+.nav-files-container .nav-file-title { font-family: var(--mk-sans); font-size: 0.86em; color: var(--text-muted); }
+
+/* 文件夹都有首页，下划线提示没有意义，去掉 */
+.nav-files-container .has-folder-note .nav-folder-title-content { text-decoration: none !important; }
+.nav-files-container .nav-folder-title-content { font-weight: inherit; }
+
+/* 系统文件夹与规范文件淡化；主页突出 */
+.nav-files-container .nav-folder-title:is([data-path^="_"]) {
+  font-family: var(--mk-sans) !important; font-size: 0.82em !important; font-weight: 400 !important; color: var(--text-faint) !important;
+}
+.nav-files-container .nav-file-title[data-path="CLAUDE.md"] { color: var(--text-faint); font-size: 0.8em; }
+.nav-files-container .nav-file-title[data-path="主页.md"] {
+  font-family: var(--mk-serif); font-size: 1em; font-weight: 700; color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+.nav-files-container .nav-file-title[data-path="主页.md"] .nav-file-title-content::before { content: "⌂ "; }
+
+/* ---------- 学习看板（_模板/脚本/看板/view.js） ---------- */
+.mk-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 10px; margin-top: 0.4em; }
+.mk-tile {
+  padding: 12px 14px; border-radius: var(--radius-l);
+  background: var(--background-primary-alt); border: 1px solid var(--background-modifier-border);
+}
+.mk-tile.is-accent { border-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.08); }
+.mk-tile-value { font-family: var(--mk-serif); font-size: 1.7em; font-weight: 600; line-height: 1.2; }
+.mk-tile.is-accent .mk-tile-value { color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); }
+.mk-tile-label { font-size: 0.85em; color: var(--text-normal); margin-top: 2px; }
+.mk-tile-sub { font-size: 0.75em; color: var(--text-faint); margin-top: 2px; }
+
+.mk-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78em; color: var(--text-muted); margin: -0.2em 0 0.6em; }
+.mk-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.mk-swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.mk-progress { border: 1px solid var(--background-modifier-border); border-radius: var(--radius-l); padding: 10px 16px 12px; margin-bottom: 12px; }
+.mk-progress-head { font-family: var(--mk-serif); margin-bottom: 6px; }
+.mk-progress-course { color: var(--text-muted); font-size: 0.9em; }
+.mk-progress-chapter { font-weight: 600; }
+.mk-progress-row { display: grid; grid-template-columns: minmax(8em, 16em) 1fr auto; gap: 12px; align-items: center; padding: 5px 0; }
+.mk-progress-name { font-size: 0.92em; text-decoration: none; }
+.mk-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--background-modifier-border); }
+.mk-stack > span, .mk-swatch { display: block; }
+:is(.mk-stack, .mk-legend) .l0 { background: var(--background-modifier-border); }
+:is(.mk-stack, .mk-legend) .l1 { background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.3); }
+:is(.mk-stack, .mk-legend) .l2 { background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.62); }
+:is(.mk-stack, .mk-legend) .l3 { background: hsl(var(--accent-h), var(--accent-s), var(--accent-l)); }
+.mk-stack > span + span { margin-left: 2px; }
+.mk-hw { font-size: 0.75em; padding: 2px 8px; border-radius: 999px; background: var(--background-modifier-border); color: var(--text-muted); white-space: nowrap; }
+.mk-hw.is-wrong { background: rgba(201, 100, 66, 0.15); color: #C96442; }
+@media (max-width: 640px) { .mk-progress-row { grid-template-columns: 1fr; gap: 4px; } }
+
+/* 文件浏览器里突出学习看板 */
+.nav-files-container .nav-file-title[data-path="学习看板.md"] {
+  font-family: var(--mk-serif); font-size: 1em; font-weight: 700; color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+.nav-files-container .nav-file-title[data-path="学习看板.md"] .nav-file-title-content::before { content: "◔ "; }
+
+/* ---------- 按钮（mk-tools 插件的 mk-buttons 代码块） ---------- */
+.mk-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.4em 0 0.8em; }
+.mk-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px !important; height: auto !important; border-radius: 999px !important;
+  font-family: var(--mk-sans); font-size: 0.88em; cursor: pointer;
+  background: var(--background-primary-alt) !important; color: var(--text-normal) !important;
+  border: 1px solid var(--background-modifier-border) !important; box-shadow: none !important;
+  transition: border-color .15s, background .15s;
+}
+.mk-btn:hover { border-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)) !important; }
+.mk-btn.is-ai { background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.1) !important; color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 8%)) !important; }
+.mk-btn.is-ai:hover { background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.18) !important; }
+.mk-btn.is-unavailable { opacity: 0.45; }   /* 移动端不可用的按钮（AI、导出、刷新索引） */
+.mk-btn-icon { display: inline-flex; }
+.mk-btn-icon svg { width: 15px; height: 15px; }
+.mk-btn-error { color: var(--text-error); font-size: 0.85em; }
+.mk-header-action { color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)) !important; }
+
+/* ---------- 条目顶部状态栏（mk-tools） ---------- */
+.mk-note-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 6px 16px; font-family: var(--mk-sans); font-size: 0.82em;
+  border-bottom: 1px solid var(--background-modifier-border); background: var(--background-primary-alt);
+}
+.mk-bar-label { color: var(--text-muted); }
+.mk-bar-meta { color: var(--text-faint); }
+.mk-seg { display: inline-flex; border: 1px solid var(--background-modifier-border); border-radius: 999px; overflow: hidden; }
+.mk-seg-btn {
+  border: none !important; box-shadow: none !important; border-radius: 0 !important; height: auto !important;
+  padding: 3px 12px !important; font-size: 1em; background: transparent !important; color: var(--text-muted) !important; cursor: pointer;
+}
+.mk-seg-btn + .mk-seg-btn { border-left: 1px solid var(--background-modifier-border) !important; }
+.mk-seg-btn:hover { background: var(--background-modifier-hover) !important; color: var(--text-normal) !important; }
+.mk-seg-btn.is-on { background: hsl(var(--accent-h), var(--accent-s), var(--accent-l)) !important; color: #fff !important; }
+.mk-seg-btn.is-wrong.is-on { background: #B5503A !important; }
+.mk-bar-link {
+  border: none !important; box-shadow: none !important; background: transparent !important; height: auto !important;
+  padding: 0 !important; color: hsl(var(--accent-h), var(--accent-s), var(--accent-l)) !important; cursor: pointer; font-size: 1em;
+}
+.mk-bar-link:hover { text-decoration: underline; }
+/* 有状态栏时，让编辑区/阅读区占据剩余高度，避免底部被挤出视图 */
+.view-content:has(> .mk-note-bar) { display: flex; flex-direction: column; }
+.view-content:has(> .mk-note-bar) > .mk-note-bar { flex: 0 0 auto; }
+.view-content:has(> .mk-note-bar) > :is(.markdown-source-view, .markdown-reading-view) { flex: 1 1 auto; min-height: 0; height: auto !important; }
+.mk-bar-review { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.mk-bar-review .mk-flag { margin-left: 0; }
+
+/* 文件浏览器：条目的类型字（定义、定理、命题、引理、推论、例子、笔记、作业）加粗（由 mk-tools 插件包上 .mk-type-prefix） */
+.nav-files-container .mk-type-prefix { font-weight: 500; color: rgb(var(--chip, 31, 30, 29)); }
+/* 与目录页类型标签（.mk-chip）同一套颜色 */
+.mk-type-prefix[data-t="定义"] { --chip: 94, 122, 138; }   .mk-type-prefix[data-t="定理"] { --chip: 201, 100, 66; }
+.mk-type-prefix[data-t="命题"] { --chip: 184, 138, 62; }   .mk-type-prefix[data-t="引理"] { --chip: 122, 139, 92; }
+.mk-type-prefix[data-t="推论"] { --chip: 160, 113, 90; }   .mk-type-prefix[data-t="例子"] { --chip: 107, 143, 113; }
+.mk-type-prefix[data-t="作业"] { --chip: 138, 110, 158; }  .mk-type-prefix[data-t="笔记"] { --chip: 150, 146, 135; }
+
+/* ---------- 文件夹首页的题记（> 诗句 / > —— 作者《篇名》） ---------- */
+.mk-dir-note .markdown-rendered blockquote,
+.mk-dir-note .HyperMD-quote {
+  border-left: none !important; background: transparent !important;
+  font-family: var(--mk-serif); color: var(--text-muted); font-size: 1.08em; letter-spacing: 0.06em;
+}
+.mk-dir-note .markdown-rendered blockquote { margin: 0.6em 0 1.2em; padding: 0; }
+.mk-dir-note .HyperMD-quote::before { display: none !important; }
+.mk-dir-note .HyperMD-quote .cm-formatting-quote { color: transparent; }
+
+/* ---------- 小节下的“作业”子文件夹：固定在最下方，用作业的紫色 ---------- */
+.nav-folder-children:has(> .nav-folder > .nav-folder-title[data-path$="/作业"]) { display: flex; flex-direction: column; }
+.nav-folder-children > .nav-folder:has(> .nav-folder-title[data-path$="/作业"]) { order: 9999; }
+.nav-files-container .nav-folder-title[data-path$="/作业"] {
+  font-family: var(--mk-sans) !important; font-size: 0.86em !important; font-weight: 500 !important; color: #8A6E9E !important;
+}
+.nav-files-container .nav-folder-title[data-path$="/作业"] .nav-folder-title-content::before { content: "✎ "; }
+
+/* ---------- 重点标注（属性 star: true） ---------- */
+.mk-star {
+  border: none !important; box-shadow: none !important; background: transparent !important; height: auto !important;
+  padding: 0 2px !important; font-size: 1.15em; line-height: 1; cursor: pointer; color: var(--text-faint) !important;
+}
+.mk-star:hover { color: #D9A11E !important; }
+.mk-star.is-on { color: #D9A11E !important; }
+.nav-files-container .nav-file-title.mk-starred .nav-file-title-content,
+.nav-files-container .nav-file-title.mk-starred .mk-type-prefix { font-weight: 600; color: var(--text-normal); }
+.nav-files-container .nav-file-title.mk-starred .mk-type-prefix { color: rgb(var(--chip, 31, 30, 29)); }
+
+/* ---------- 插图（![[课程-名称.png|宽度]] + 下一行斜体图注） ---------- */
+/* 阅读模式：图片与图注在同一段落中 */
+.markdown-rendered p:has(> .image-embed) { text-align: center; }
+.markdown-rendered p:has(> .image-embed) > em { display: block; font-size: 0.85em; color: var(--text-muted); margin-top: 0.3em; }
+.markdown-rendered .image-embed img { border-radius: 6px; background: #fff; padding: 6px; }
+/* 编辑模式（实时预览）：图片所在行居中，紧跟的图注行小字居中 */
+.markdown-source-view .cm-line:has(.image-embed) { text-align: center; }
+.markdown-source-view .cm-line:has(.image-embed) + .cm-line { text-align: center; font-size: 0.85em; color: var(--text-muted); }
+.markdown-source-view .image-embed img { border-radius: 6px; background: #fff; padding: 6px; }

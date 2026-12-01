@@ -1,0 +1,16 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "useMarkdownLinks": false,
+  "newFileLocation": "current",
+  "attachmentFolderPath": "_附件/图片",
+  "readableLineLength": true,
+  "showUnsupportedFiles": true,
+  "userIgnoreFilters": [
+    "_模板/",
+    "_工具/",
+    "CLAUDE.md"
+  ],
+  "promptDelete": false,
+  "trashOption": "local"
+}

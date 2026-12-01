@@ -1,0 +1,21 @@
+{
+  "types": {
+    "type": "text",
+    "id": "text",
+    "name": "text",
+    "aliases": "multitext",
+    "summary": "text",
+    "intuition": "text",
+    "depends_on": "multitext",
+    "source": "text",
+    "status": "text",
+    "errata": "multitext",
+    "mastery": "number",
+    "last_review": "date",
+    "hw_status": "text",
+    "tags": "tags",
+    "cssclasses": "multitext",
+    "star": "checkbox",
+    "order": "number"
+  }
+}
